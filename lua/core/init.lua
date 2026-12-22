@@ -2,6 +2,11 @@ local opt = vim.opt
 local g = vim.g
 local config = require("core.utils").load_config()
 
+-- Neovim 0.12+ removed vim.lsp.get_active_clients; NvChad v2.0 still calls it.
+if vim.lsp.get_active_clients == nil then
+  vim.lsp.get_active_clients = vim.lsp.get_clients
+end
+
 -------------------------------------- globals -----------------------------------------
 g.nvchad_theme = config.ui.theme
 g.base46_cache = vim.fn.stdpath "data" .. "/nvchad/base46/"
